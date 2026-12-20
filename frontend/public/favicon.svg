@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Match Me! MM! monogram</title>
+  <rect width="64" height="64" rx="14" fill="#F5F2EC"/>
+  <g fill="none" stroke="#394C3A" stroke-width="3" stroke-linejoin="round">
+    <path d="M9 43V21l9 13 9-13v22M32 43V21l9 13 9-13v22M56 21v14"/>
+  </g>
+  <circle cx="56" cy="42" r="2" fill="#394C3A"/>
+  <path d="M12 51h40" stroke="#D7BD96" stroke-width="3"/>
+</svg>

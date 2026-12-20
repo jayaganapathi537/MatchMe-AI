@@ -1,0 +1,66 @@
+{
+  "undertones": {
+    "warm": {
+      "base": [
+        {"name": "Olive", "hex": "#808000"},
+        {"name": "Terracotta", "hex": "#C26446"},
+        {"name": "Mustard", "hex": "#C89B30"},
+        {"name": "Camel", "hex": "#C19A6B"}
+      ],
+      "alternatives": [
+        {"name": "Cream", "hex": "#F4E8D0"},
+        {"name": "Forest Green", "hex": "#285943"}
+      ],
+      "reason": "Explore colours with earthy and golden characteristics."
+    },
+    "cool": {
+      "base": [
+        {"name": "Navy", "hex": "#243B64"},
+        {"name": "Plum", "hex": "#673C6B"},
+        {"name": "Emerald", "hex": "#087F73"},
+        {"name": "Rose", "hex": "#B76E79"}
+      ],
+      "alternatives": [
+        {"name": "Lavender", "hex": "#B5A1D0"},
+        {"name": "Charcoal", "hex": "#41454A"}
+      ],
+      "reason": "Explore colours with blue, pink and jewel-tone characteristics."
+    },
+    "neutral": {
+      "base": [
+        {"name": "Taupe", "hex": "#988675"},
+        {"name": "Sage", "hex": "#82977B"},
+        {"name": "Teal", "hex": "#367C83"},
+        {"name": "Burgundy", "hex": "#80354A"}
+      ],
+      "alternatives": [
+        {"name": "Ivory", "hex": "#F5F0E4"},
+        {"name": "Slate Blue", "hex": "#61788C"}
+      ],
+      "reason": "Explore a mixture of warm and cool colour families."
+    }
+  },
+  "depth_groups": {
+    "light": {
+      "levels": [1, 2, 3],
+      "accents": [
+        {"name": "Dusty Blue", "hex": "#7695AF"},
+        {"name": "Deep Green", "hex": "#245246"}
+      ]
+    },
+    "medium": {
+      "levels": [4, 5, 6, 7],
+      "accents": [
+        {"name": "Royal Blue", "hex": "#3454B4"},
+        {"name": "Burnt Orange", "hex": "#C65F28"}
+      ]
+    },
+    "deep": {
+      "levels": [8, 9, 10],
+      "accents": [
+        {"name": "Cobalt", "hex": "#2855D9"},
+        {"name": "Golden Yellow", "hex": "#E4B840"}
+      ]
+    }
+  }
+}

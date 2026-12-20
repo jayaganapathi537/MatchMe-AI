@@ -1,0 +1,578 @@
+{
+  "demonstration": true,
+  "notice": "Fictional demonstration products and prices; no live availability or purchases.",
+  "products": [
+    {
+      "product_id": "demo-001",
+      "name": "Ivory linen shirt",
+      "category": "tops",
+      "primary_colour_hex": "#FFFFF0",
+      "price": 499,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "casual",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-002",
+      "name": "Terracotta wrap top",
+      "category": "tops",
+      "primary_colour_hex": "#C2694F",
+      "price": 849,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "minimal",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-003",
+      "name": "Sage cotton tee",
+      "category": "tops",
+      "primary_colour_hex": "#9CAF88",
+      "price": 1199,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "classic",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-004",
+      "name": "Navy knit polo",
+      "category": "tops",
+      "primary_colour_hex": "#000080",
+      "price": 1549,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "casual",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-005",
+      "name": "Rose blouse",
+      "category": "tops",
+      "primary_colour_hex": "#C08081",
+      "price": 1899,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "minimal",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-006",
+      "name": "Lavender tunic",
+      "category": "tops",
+      "primary_colour_hex": "#B8A9C9",
+      "price": 2249,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "classic",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-007",
+      "name": "Camel trousers",
+      "category": "bottoms",
+      "primary_colour_hex": "#C19A6B",
+      "price": 2599,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "casual",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-008",
+      "name": "Charcoal straight trousers",
+      "category": "bottoms",
+      "primary_colour_hex": "#36454F",
+      "price": 2949,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "minimal",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-009",
+      "name": "Olive chinos",
+      "category": "bottoms",
+      "primary_colour_hex": "#808000",
+      "price": 499,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "classic",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-010",
+      "name": "Indigo denim skirt",
+      "category": "bottoms",
+      "primary_colour_hex": "#4B0082",
+      "price": 849,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "casual",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-011",
+      "name": "Cream wide-leg trousers",
+      "category": "bottoms",
+      "primary_colour_hex": "#FFFDD0",
+      "price": 1199,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "minimal",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-012",
+      "name": "Rust midi dress",
+      "category": "dresses",
+      "primary_colour_hex": "#B7410E",
+      "price": 1549,
+      "currency": "INR",
+      "gender": "women",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "classic",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-013",
+      "name": "Teal shift dress",
+      "category": "dresses",
+      "primary_colour_hex": "#008080",
+      "price": 1899,
+      "currency": "INR",
+      "gender": "women",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "casual",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-014",
+      "name": "Plum evening dress",
+      "category": "dresses",
+      "primary_colour_hex": "#673147",
+      "price": 2249,
+      "currency": "INR",
+      "gender": "women",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "minimal",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-015",
+      "name": "Coral day dress",
+      "category": "dresses",
+      "primary_colour_hex": "#FF7F50",
+      "price": 2599,
+      "currency": "INR",
+      "gender": "women",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "classic",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-016",
+      "name": "Emerald wrap dress",
+      "category": "dresses",
+      "primary_colour_hex": "#046307",
+      "price": 2949,
+      "currency": "INR",
+      "gender": "women",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "casual",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-017",
+      "name": "Chocolate jacket",
+      "category": "outerwear",
+      "primary_colour_hex": "#7B3F00",
+      "price": 499,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "minimal",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-018",
+      "name": "Stone trench",
+      "category": "outerwear",
+      "primary_colour_hex": "#B8B8A8",
+      "price": 849,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "classic",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-019",
+      "name": "Forest overshirt",
+      "category": "outerwear",
+      "primary_colour_hex": "#228B22",
+      "price": 1199,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "casual",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-020",
+      "name": "Burgundy cardigan",
+      "category": "outerwear",
+      "primary_colour_hex": "#800020",
+      "price": 1549,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "minimal",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-021",
+      "name": "Black blazer",
+      "category": "outerwear",
+      "primary_colour_hex": "#202020",
+      "price": 1899,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "classic",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-022",
+      "name": "Mustard scarf",
+      "category": "accessories",
+      "primary_colour_hex": "#D4A017",
+      "price": 2249,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "One size"
+      ],
+      "style_tags": [
+        "casual",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-023",
+      "name": "Silver grey scarf",
+      "category": "accessories",
+      "primary_colour_hex": "#C0C0C0",
+      "price": 2599,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "One size"
+      ],
+      "style_tags": [
+        "minimal",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-024",
+      "name": "Cobalt tote",
+      "category": "accessories",
+      "primary_colour_hex": "#0047AB",
+      "price": 2949,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "One size"
+      ],
+      "style_tags": [
+        "classic",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-025",
+      "name": "Blush belt",
+      "category": "accessories",
+      "primary_colour_hex": "#DEB5A8",
+      "price": 499,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "One size"
+      ],
+      "style_tags": [
+        "casual",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-026",
+      "name": "Warm taupe hat",
+      "category": "accessories",
+      "primary_colour_hex": "#8B7D6B",
+      "price": 849,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "One size"
+      ],
+      "style_tags": [
+        "minimal",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-027",
+      "name": "White cotton scarf",
+      "category": "accessories",
+      "primary_colour_hex": "#FFFFFF",
+      "price": 1199,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "One size"
+      ],
+      "style_tags": [
+        "classic",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-028",
+      "name": "Petrol blue tote",
+      "category": "accessories",
+      "primary_colour_hex": "#2F5D62",
+      "price": 1549,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "One size"
+      ],
+      "style_tags": [
+        "casual",
+        "smart"
+      ]
+    },
+    {
+      "product_id": "demo-029",
+      "name": "Dusty blue shirt",
+      "category": "tops",
+      "primary_colour_hex": "#6699CC",
+      "price": 1899,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "minimal",
+        "relaxed"
+      ]
+    },
+    {
+      "product_id": "demo-030",
+      "name": "Warm beige tunic",
+      "category": "tops",
+      "primary_colour_hex": "#D8C3A5",
+      "price": 2249,
+      "currency": "INR",
+      "gender": "unisex",
+      "available_sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "style_tags": [
+        "classic",
+        "smart"
+      ]
+    }
+  ]
+}
