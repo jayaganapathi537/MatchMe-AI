@@ -25,15 +25,15 @@ from sklearn.metrics import (
 )
 
 
-def evaluate_model(model_path, data_path, output_dir):
+def evaluate_model(model_path, data_path, output_dir, allow_experimental=False):
 
     # Load our locally trained model
     artifact = joblib.load(model_path)
 
-    validate_artifact(artifact)
+    validate_artifact(artifact, allow_experimental=allow_experimental)
     model = artifact["model"]
     features = artifact["features"]
-    classes = artifact["classes"]
+    classes = list(range(1, 11)) if artifact.get("experimental_academic") else artifact["classes"]
 
     df = pd.read_csv(data_path)
 
@@ -137,6 +137,7 @@ def evaluate_model(model_path, data_path, output_dir):
             )
         ),
 
+        "weighted_f1": float(f1_score(y_test, predictions, average="weighted", zero_division=0)),
         "macro_f1": float(
             f1_score(
                 y_test, predictions,
@@ -264,10 +265,12 @@ if __name__ == "__main__":
         required=True
     )
 
+    parser.add_argument("--allow-experimental", action="store_true")
     args = parser.parse_args()
 
     evaluate_model(
         args.model,
         args.data,
-        args.output_dir
+        args.output_dir,
+        allow_experimental=args.allow_experimental
     )

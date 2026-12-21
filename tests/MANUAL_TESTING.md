@@ -43,3 +43,14 @@ v0.1.0 MVP acceptance:
 - Real ML training, final model evaluation and public deployment remain pending. Keep the prototype local.
 - Complete upload/camera permission and cleanup, original/regions toggle, 1080 × 1350 branded palette download, catalogue filters, outfit constraints and consent/retry/deletion checks above on desktop and mobile.
 - The local Git checkpoint excludes private inputs, research metadata, feedback, secrets, dependencies and generated artifacts. Do not force-add those files when continuing development.
+
+Academic experimental model:
+- The FairFace/STW model lives under models/stw_experiment/academic_fairface_v1, not models/final. Automatic classification in the app must remain unchanged.
+- Use src.predict with --allow-experimental for an eligible image. Confirm valid supported MST labels, uncalibrated probability wording, missing/blurred-face failure handling and rejection without explicit opt-in.
+- Interpret the local academic report as limited-class, record-disjoint research. Supplied record keys do not establish actual person independence; test minority-class coverage is insufficient for reliable ten-class claims.
+
+ML-4 research checks:
+- Confirm v1 file hashes match reports/stw_training/academic_v2/baseline_preservation.json and no new models/final file exists.
+- Keep v2 experimental bundles out of the live API. The live quality gate and nine feature definitions remain unchanged.
+- Distinguish conditional accuracy, acceptance and correct-per-attempt yield. Compare v1/v2 on the same fresh cohort, never claim an accuracy upgrade from acceptance alone.
+- Keep MST-E images evaluation-only; do not train, calibrate or tune on them. Its newly examined results are no longer an untouched evaluation set for future development.

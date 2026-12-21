@@ -75,3 +75,30 @@ coverage/
 .vscode/
 # Historical local snapshots are retained on disk, outside the MVP checkpoint
 *_backup.*
+
+# Additional research archives, databases and mixed-case photographs
+*.zip
+*.tar
+*.gz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.sqlite
+*.sqlite3
+*.db
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[wW][eE][bB][pP]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[aA][vV][iI][fF]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+*.[bB][mM][pP]
+# Generated experiment metadata (not source configuration)
+training_results.json
+run_metadata.json
+evaluation.json
+confusion_matrix.*

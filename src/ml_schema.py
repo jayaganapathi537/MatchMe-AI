@@ -16,13 +16,19 @@ def dependencies():
     return {'python': platform.python_version(), 'opencv': cv2.__version__, **{name: version(name) for name in ('numpy', 'pandas', 'scikit-learn', 'mediapipe', 'joblib')}}
 
 
-def validate_artifact(artifact):
-    if artifact.get('artifact_version') != ARTIFACT_VERSION or artifact.get('features') != FEATURES or artifact.get('classes') != CLASSES:
+def validate_artifact(artifact, allow_experimental=False):
+    experimental = artifact.get("experimental_academic", False)
+    if experimental and not allow_experimental:
+        raise ValueError("Academic experimental models require explicit opt-in and are not production models.")
+    expected_classes = artifact.get("classes") if experimental else CLASSES
+    if experimental and (not isinstance(expected_classes, list) or not expected_classes or expected_classes != sorted(set(expected_classes)) or not set(expected_classes).issubset(CLASSES)):
+        raise ValueError("Invalid experimental class schema.")
+    if artifact.get('artifact_version') != ARTIFACT_VERSION or artifact.get('features') != FEATURES or artifact.get('classes') != expected_classes:
         raise ValueError('Incompatible model feature schema or artifact version.')
     if artifact.get('preprocessing_version') != PREPROCESSING_VERSION or artifact.get('normalization') not in ('none', 'gray_world'):
         raise ValueError('Incompatible preprocessing settings.')
     model = artifact.get('model')
-    if getattr(model, 'n_features_in_', None) != len(FEATURES) or list(getattr(model, 'classes_', [])) != CLASSES:
+    if getattr(model, 'n_features_in_', None) != len(FEATURES) or list(getattr(model, 'classes_', [])) != expected_classes:
         raise ValueError('Estimator schema does not match artifact.')
 
 

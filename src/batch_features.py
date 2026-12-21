@@ -207,3 +207,49 @@ if __name__ == "__main__":
         args.output_dir,
         args.method
     )
+
+def extract_manifest(rows, checkpoint_path):
+    """Resumable local academic extraction; uses unchanged process_image(none).
+
+    Source eligibility and split assignment are reviewed before calling. A changed
+    image hash or metadata record is never silently resumed. Every attempt is
+    fsynced, including failures. Nothing is promoted to the live model path.
+    """
+    import json
+    import os
+    import time
+    checkpoint = Path(checkpoint_path)
+    checkpoint.parent.mkdir(parents=True, exist_ok=True)
+    completed = {}
+    if checkpoint.exists():
+        for line in checkpoint.read_text().splitlines():
+            record = json.loads(line)
+            completed[record['image_path']] = record
+    started = time.perf_counter()
+    attempted = 0
+    output = []
+    with checkpoint.open('a', encoding='utf-8') as handle:
+        for index, row in enumerate(rows):
+            path = Path(row['image_path'])
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            old = completed.get(str(path))
+            if old:
+                if any(old.get(key) != value for key, value in row.items()) or old['sha256'] != digest:
+                    raise ValueError('Checkpoint input or provenance changed; use a new run.')
+                output.append(old)
+                continue
+            start = time.perf_counter()
+            record = {**row, 'sha256': digest, 'normalization': 'none', 'preprocessing_version': PREPROCESSING_VERSION}
+            try:
+                record.update(process_image(path, method='none'))
+                record['success'] = True
+            except Exception as error:
+                record.update(success=False, error=f'{type(error).__name__}: {error}')
+            record['seconds'] = time.perf_counter()-start
+            handle.write(json.dumps(record)+'\n');handle.flush();os.fsync(handle.fileno())
+            output.append(record);attempted += 1
+            if attempted % 20 == 0 or index == len(rows)-1:
+                elapsed = time.perf_counter()-started
+                remaining = (len(rows)-index-1)*elapsed/attempted
+                print(f'Processed {index+1}/{len(rows)}; elapsed {elapsed:.1f}s; ETA {remaining:.1f}s',flush=True)
+    return output

@@ -1,0 +1,4 @@
+# Additional libraries for the local, non-commercial academic benchmark.
+# Install into the existing project venv; this is not the base dependency manifest.
+xgboost==3.2.0
+catboost==1.2.10

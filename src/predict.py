@@ -11,7 +11,7 @@ from src.ml_schema import validate_artifact
 
 class SkinTonePredictor:
 
-    def __init__(self, model_path):
+    def __init__(self, model_path, allow_experimental=False):
 
         path = Path(model_path)
 
@@ -22,7 +22,7 @@ class SkinTonePredictor:
 
         artifact = joblib.load(path)
 
-        validate_artifact(artifact)
+        validate_artifact(artifact, allow_experimental=allow_experimental)
         self.artificial = artifact.get("artificial", False)
         self.model = artifact["model"]
         self.model_name = artifact["name"]
@@ -121,6 +121,7 @@ if __name__ == "__main__":
     )
 
     parser.add_argument("--model")
+    parser.add_argument("--allow-experimental", action="store_true")
 
     parser.add_argument(
         "--features-only",
@@ -158,7 +159,7 @@ if __name__ == "__main__":
                 "--model is required for prediction."
             )
 
-        predictor = SkinTonePredictor(args.model)
+        predictor = SkinTonePredictor(args.model, allow_experimental=args.allow_experimental)
         result = predictor.predict(args.image)
 
     print(json.dumps(result, indent=4))
