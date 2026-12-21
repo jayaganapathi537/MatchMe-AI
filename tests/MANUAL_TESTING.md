@@ -1,7 +1,7 @@
 Run the API with `venv/bin/uvicorn src.api:app --reload` and the frontend with `npm --prefix frontend run dev`. Use localhost or HTTPS for camera access.
 
 - Upload an authorized photo, select MST and manual undertone, analyze, copy HEX codes and download the 1080 × 1350 PNG. Confirm the card contains no photograph.
-- Repeat with experimental undertone estimation. Without a model, automatic MST must remain unavailable.
+- Repeat with experimental undertone estimation. Without an approved live model, automatic MST must remain unavailable even when separate research checkpoints exist.
 - Choose Take Selfie: permission must only be requested now. Capture, verify camera indicator turns off, analyze, then Retake and Cancel. Cancel while a permission request is pending; granting it afterward must stop the acquired stream.
 - Deny permission, disconnect the camera, and try an unsupported/insecure browser context. Verify a clear error and working upload fallback.
 - Enable skin sampling regions before analysis. Toggle original/regions and verify green forehead/cheek sampling patches. Disable the option and reanalyze: the network response must contain no visualization field.
@@ -54,3 +54,12 @@ ML-4 research checks:
 - Keep v2 experimental bundles out of the live API. The live quality gate and nine feature definitions remain unchanged.
 - Distinguish conditional accuracy, acceptance and correct-per-attempt yield. Compare v1/v2 on the same fresh cohort, never claim an accuracy upgrade from acceptance alone.
 - Keep MST-E images evaluation-only; do not train, calibrate or tune on them. Its newly examined results are no longer an untouched evaluation set for future development.
+
+v0.3.0 finalization audit:
+- Automated checks: 84 backend/software regressions and 44 isolated Chromium UI checks passed using generated pixels, mocked landmarks, a fake camera and temporary feedback. See docs/REGRESSION_AUDIT.md for scope; this is not real-face accuracy or accessibility certification.
+- Repeat physical camera capture, deny/grant permissions, Retake/Cancel and late-permission cleanup on iOS Safari and Android Chrome. Verify the device camera indicator turns off after capture/cancel/navigation.
+- On desktop and phone, run the complete authorized upload/manual MST/undertone/visualization/PNG/catalogue/outfit/feedback workflow. Confirm no stale results after changes or failures. Test with keyboard and a screen reader, including analysis/camera/feedback status announcements.
+- Inspect the no-photo 1080x1350 PNG and confirm brand, profile, recommended/alternative colour names and HEX codes. Check actual device font rendering, browser download handling and zoom.
+- Confirm models/final/skin_tone_model.joblib is absent and the app displays manual selection; do not copy the frozen research model into that path. The offline MobileNet metrics are teacher agreement, not independently verified human-labelled accuracy.
+- Do not run a participant evaluation until applicable institutional approval/exemption, informed adult consent, independent annotations and recruitment/coverage review are documented under config/ML7_EVALUATION_PROTOCOL.md.
+- Use docs/ACADEMIC_DEMO.md to keep the functional application and offline research demonstrations distinct. No retraining, public deployment, real merchant claims or repository push is required.

@@ -1,0 +1,189 @@
+{
+  "$defs": {
+    "Annotation": {
+      "additionalProperties": false,
+      "properties": {
+        "rater_id": {
+          "pattern": "^R-[A-Za-z0-9_-]{8,64}$",
+          "title": "Rater Id",
+          "type": "string"
+        },
+        "mst": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Mst",
+          "type": "integer"
+        },
+        "independently_assigned": {
+          "title": "Independently Assigned",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rater_id",
+        "mst",
+        "independently_assigned"
+      ],
+      "title": "Annotation",
+      "type": "object"
+    },
+    "Participant": {
+      "additionalProperties": false,
+      "properties": {
+        "participant_id": {
+          "pattern": "^P-[A-Za-z0-9_-]{8,64}$",
+          "title": "Participant Id",
+          "type": "string"
+        },
+        "adult_confirmed": {
+          "title": "Adult Confirmed",
+          "type": "boolean"
+        },
+        "consent_confirmed": {
+          "title": "Consent Confirmed",
+          "type": "boolean"
+        },
+        "new_capture_and_prior_experiment_exclusion_confirmed": {
+          "title": "New Capture And Prior Experiment Exclusion Confirmed",
+          "type": "boolean"
+        },
+        "reference_lighting": {
+          "const": "neutral_standard",
+          "title": "Reference Lighting",
+          "type": "string"
+        },
+        "annotations": {
+          "items": {
+            "$ref": "#/$defs/Annotation"
+          },
+          "maxItems": 10,
+          "minItems": 2,
+          "title": "Annotations",
+          "type": "array"
+        },
+        "adjudicated_mst": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adjudicated Mst"
+        },
+        "adjudicator_id": {
+          "anyOf": [
+            {
+              "pattern": "^R-[A-Za-z0-9_-]{8,64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adjudicator Id"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/$defs/Photo"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Images",
+          "type": "array"
+        }
+      },
+      "required": [
+        "participant_id",
+        "adult_confirmed",
+        "consent_confirmed",
+        "new_capture_and_prior_experiment_exclusion_confirmed",
+        "reference_lighting",
+        "annotations",
+        "images"
+      ],
+      "title": "Participant",
+      "type": "object"
+    },
+    "Photo": {
+      "additionalProperties": false,
+      "properties": {
+        "image_id": {
+          "pattern": "^I-[A-Za-z0-9_-]{8,64}$",
+          "title": "Image Id",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "lighting": {
+          "enum": [
+            "neutral_standard",
+            "bright_neutral",
+            "dim_neutral",
+            "warm",
+            "cool"
+          ],
+          "title": "Lighting",
+          "type": "string"
+        },
+        "camera_group": {
+          "pattern": "^C-[A-Za-z0-9_-]{8,64}$",
+          "title": "Camera Group",
+          "type": "string"
+        }
+      },
+      "required": [
+        "image_id",
+        "path",
+        "lighting",
+        "camera_group"
+      ],
+      "title": "Photo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "study_id": {
+      "pattern": "^[A-Za-z0-9_-]{4,64}$",
+      "title": "Study Id",
+      "type": "string"
+    },
+    "cohort_kind": {
+      "const": "new_consented_adults",
+      "title": "Cohort Kind",
+      "type": "string"
+    },
+    "participants": {
+      "items": {
+        "$ref": "#/$defs/Participant"
+      },
+      "maxItems": 10000,
+      "minItems": 1,
+      "title": "Participants",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "study_id",
+    "cohort_kind",
+    "participants"
+  ],
+  "title": "Cohort",
+  "type": "object"
+}

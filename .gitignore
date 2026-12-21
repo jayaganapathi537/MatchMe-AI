@@ -102,3 +102,18 @@ training_results.json
 run_metadata.json
 evaluation.json
 confusion_matrix.*
+
+# Additional dataset containers and exported research artifacts
+*.parquet
+*.arrow
+*.feather
+*.safetensors
+*.ckpt
+*.tflite
+*.keras
+*.bin
+*.avif
+*.gif
+*.dng
+*.raw
+*.zst

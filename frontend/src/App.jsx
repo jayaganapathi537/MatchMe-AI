@@ -362,13 +362,14 @@ export default function App() {
           )}
         </div>
 
-        <form className="controls" onSubmit={analyze}>
+        <form className="controls" onSubmit={analyze} aria-busy={loading}>
           <h2>Create your colour profile</h2>
 
           {!modelAvailable && (
             <p className="notice">
               Manual skin tone selection is available.
-              Automatic classification is awaiting a trained model.
+              Automatic classification is not enabled. Research models remain
+              separate and their real-world accuracy is unverified.
             </p>
           )}
 
@@ -446,9 +447,11 @@ export default function App() {
             className="analyze-button"
             type="submit"
             disabled={loading || camera}
+            aria-busy={loading}
           >
             {loading ? "Analysing your photo..." : "Discover my colours"}
           </button>
+          {loading && <p role="status">Analysing your photograph on the local server…</p>}
 
           <p className="privacy-note">
             Your photograph is processed by the local analysis

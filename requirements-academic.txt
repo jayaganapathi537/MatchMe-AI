@@ -1,4 +1,10 @@
-# Additional libraries for the local, non-commercial academic benchmark.
+# Additional libraries for local academic benchmarks and dataset preparation.
 # Install into the existing project venv; this is not the base dependency manifest.
 xgboost==3.2.0
 catboost==1.2.10
+
+# Parquet reader compatible with the project NumPy 1.26 environment.
+pyarrow==19.0.1
+
+# Existing local runtime used for sampled research-process memory measurements.
+psutil==7.2.2

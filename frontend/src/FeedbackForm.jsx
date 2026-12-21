@@ -42,7 +42,7 @@ export default function FeedbackForm({ result, outfitAvailable, api }) {
     <h2 id="feedback-heading">Share optional feedback</h2>
     <p>Help evaluate this academic prototype. Feedback stays on this local server. Do not enter names, contact details or other identifying information in comments. Free text means feedback cannot be guaranteed anonymous.</p>
     <p>Skin tone: {profile.skin_tone} ({sourceLabel(profile.tone_source)}). Undertone: {profile.undertone.undertone} ({sourceLabel(profile.undertone.source)}). Manual selections are not successful ML predictions.</p>
-    {state.receipt ? <p role="status">Feedback saved. Keep reference <strong>{state.receipt.reference_id}</strong> to request local deletion.</p> : <form onSubmit={submit}>
+    {state.receipt ? <p role="status">Feedback saved. Keep reference <strong>{state.receipt.reference_id}</strong> to request local deletion.</p> : <form onSubmit={submit} aria-busy={!!state.loading}>
       <fieldset className="product-filters" disabled={state.loading}><legend>Optional evaluation · ratings 1 (lowest) to 5 (highest)</legend>
         <label>Was the analysis helpful? (required)<select name="helpful" value={values.helpful} onChange={change} required><option value="">Choose</option><option value="yes">Yes</option><option value="no">No</option></select></label>
         {rating('skin_profile_rating', 'Skin profile satisfaction (required)')}
@@ -54,6 +54,7 @@ export default function FeedbackForm({ result, outfitAvailable, api }) {
         <label className="feedback-consent"><input type="checkbox" name="consent" checked={values.consent} onChange={change} required />I consent to local storage of these profile values, sources, ratings and optional comments/corrections for academic product evaluation. No photograph is included.</label>
       </fieldset>
       <button className="download-button" type="submit" disabled={state.loading || !values.consent}>{state.loading ? 'Saving feedback…' : state.error ? 'Retry Feedback' : 'Submit Feedback'}</button>
+      {state.loading && <p role="status">Saving your optional feedback locally…</p>}
       {state.error && <p className="error" role="alert">{state.error}</p>}
     </form>}
   </section>;

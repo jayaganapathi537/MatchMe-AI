@@ -1,0 +1,5 @@
+# Optional ML-6 research environment; not an application deployment dependency.
+# Versions record the existing local environment; no package upgrades were run.
+-r requirements-academic.txt
+torch==2.14.1
+torchvision==0.29.1

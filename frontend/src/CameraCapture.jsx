@@ -61,6 +61,7 @@ export default function CameraCapture({ onCapture, onCancel }) {
 
   return <section className="camera-capture" aria-label="Selfie camera">
     <video ref={video} autoPlay muted playsInline onLoadedData={() => setReady(true)} aria-label="Live camera preview" />
+    {!ready && !error && <p role="status">Starting the camera. Your browser may ask for permission.</p>}
     {error && <p className="error" role="alert">{error}</p>}
     <div className="camera-actions">
       <button type="button" onClick={capture} disabled={!ready || capturing || !!error}>Capture</button>
