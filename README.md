@@ -1,142 +1,287 @@
-# Skin AI
-
-## Current status — experimental academic prototype
-
-The **v0.3.0 local source checkpoint** includes ML-5 acquisition tools, ML-6
-architecture experiments, ML-7 independent-evaluation readiness and an application
-regression audit. See the [academic demonstration guide](docs/ACADEMIC_DEMO.md)
-and [audit results and manual checks](docs/REGRESSION_AUDIT.md). Research models,
-datasets, individual metadata, sensitive reports, credentials and feedback are
-excluded; no research model is enabled for personal styling.
-
-**Automatic skin tone classification remains experimental. External evaluation accuracy is currently insufficient for dependable consumer-facing classification.** On the historical 18-image MST-E golden/reference assessment, v1 and v2 each classified only 2 images correctly (11.1% accuracy). The cohort is small, rare-class support is inadequate and real-person independence across sources is unverified. Increased image acceptance is not evidence of improved accuracy.
-
-Keep manual profile selection available. No research model is integrated into the production API or frontend, and probabilities are not verified confidence. This is a non-commercial undergraduate academic prototype, not a validated automatic skin-tone product.
-
-This local checkpoint versions source code, documentation, configurations and synthetic tests from ML-1 through ML-4. Both v1 and v2 experiments remain on this computer; restricted images, annotations, extracted training data, model artifacts, sensitive reports, credentials and feedback are deliberately excluded from Git. No remote publication is part of this checkpoint.
-
-Skin AI is the underlying academic technical project for **Match Me!**, a local consumer prototype for personalized colour palettes and fictional fashion/outfit recommendations.
+# Match Me! — Personalized Clothing Colour Recommendation
 
 **match me!** — Your colours. Your style. Your match.
 
-Match Me! is a provisional product name pending trademark and domain clearance. No clearance or domain ownership is claimed. The academic project title remains Skin AI; Python packages, datasets, models and technical paths retain their existing names.
+Match Me! is a **non-commercial undergraduate academic prototype** for personalized
+clothing palettes and fictional outfit recommendations. **Skin AI** remains the
+underlying academic technical project. The product name is provisional, pending
+trademark and domain clearance.
 
-The prototype includes FastAPI analysis, React/Vite upload and camera capture, manual MST selection, experimental undertone estimation, optional skin-region visualization, PNG palette export, a fictional catalogue, outfit heuristics and consent-based local feedback. Automatic classification requires an approved trained model; synthetic smoke tests do not establish real skin-tone accuracy.
+The functional application uses **manual MST skin-profile selection** and either
+manual undertone or an experimental image-based undertone suggestion. Offline ML
+research is separate: **no research model is enabled for personal styling**.
+Independent human-labelled skin-tone accuracy remains unverified.
 
-Run locally from the project root:
+## Problem statement
 
+Users can find it difficult to translate personal colour preferences and skin-tone
+references into coordinated clothing palettes. This project explores a local,
+explainable workflow connecting a selected profile, colour recommendations and
+budget-aware fictional outfits while investigating the limits of automatic
+skin-tone estimation under changing lighting and camera conditions.
+
+## Objectives
+
+- Build an accessible, responsive local colour-styling prototype.
+- Extract consistent numerical features from spatial facial skin regions.
+- Match palettes to garments using perceptual colour distance.
+- Compare lightweight feature-based and transfer-learning models academically.
+- Prepare consent-based independent evaluation without overstating reliability.
+
+## Features
+
+- JPG/PNG/WEBP upload and explicitly activated selfie capture with stream cleanup.
+- Manual MST-1..10 selector; manual or experimental undertone suggestions.
+- Optional skin-region visualization, enabled only by user choice.
+- Recommended/alternative colours, HEX copying and branded 1080 × 1350 PNG export
+  without the photograph.
+- Thirty fictional garments with demonstration INR prices and colour placeholders.
+- CIELAB/CIE76 matching, product filters and explainable budget-aware outfit ideas.
+- Optional consent-based local feedback with validation and duplicate prevention.
+- Offline ML benchmarking and approval-gated independent evaluation tools.
+
+Products are not offered for purchase. Colour/outfit scores are design heuristics,
+not scientifically validated fashion suitability measurements.
+
+## System architecture
+
+```mermaid
+flowchart TD
+    A[React / Vite: upload or explicit camera] --> B[Local FastAPI analysis]
+    B --> C[OpenCV quality checks and MediaPipe landmarks]
+    C --> D[Spatial skin patches and nine numerical features]
+    D --> E[Manual MST plus manual or experimental undertone]
+    E --> F[Rule-based colour palette]
+    F --> G[PNG card without photograph]
+    F --> H[CIELAB fictional product matching and outfit heuristics]
+    E --> I[Optional consent-based local feedback]
+    J[Separate offline ML experiments] --> K[Frozen research models]
+    K --> L[Future approved human-reference evaluation]
 ```
-venv/bin/uvicorn src.api:app --reload
-npm --prefix frontend run dev
+
+The live API does not import the research-training/evaluation workflows. Automatic
+classification is unavailable without a separately approved live artifact under
+`models/final`; research checkpoints must not be copied there.
+
+## Technology stack
+
+Python 3.11, FastAPI, Uvicorn, Pydantic, OpenCV, MediaPipe, NumPy, pandas,
+scikit-learn and Pillow; React 19, Vite 8, JavaScript, CSS and browser Canvas/
+MediaDevices APIs. Optional research dependencies include XGBoost, CatBoost,
+PyTorch/torchvision, PyArrow and psutil. Existing experiments used Apple M1 MPS
+for CNN training and CPU for comparable inference benchmarks.
+
+## Directory structure
+
+```text
+frontend/                   React/Vite application and original MM! favicon
+src/                        API, preprocessing, styling and offline ML modules
+config/                     Styling rules, research protocols and input schemas
+data/sample_catalogue.json  Fictional demonstration catalogue only
+requirements.txt            Application and regression dependencies
+requirements-academic.txt   Additional numerical research dependencies
+requirements-deep-academic.txt  Optional deep-learning dependencies
+tests/                      Synthetic tests, browser fixture audit, manual checklist
+docs/                       Demonstration guide and regression audit
+ML_READINESS.md             ML infrastructure documentation
 ```
 
-Use separate terminals. Camera access requires localhost or HTTPS. Keep this prototype local pending a separate security/privacy review. Products and INR prices are fictional demonstration data, not live purchase offers. No external shopping or image-processing services are used.
+Real datasets, photographs, annotations, extracted features, `models/`, `reports/`,
+`feedback/`, virtual environments and generated outputs are intentionally excluded.
+The repository contains source/tools, not the private local experimental artifacts.
 
-See [ML readiness](ML_READINESS.md), [feedback/privacy evaluation](config/FEEDBACK_EVALUATION.md), [outfit heuristics](config/OUTFIT_RULES.md) and the [manual checklist](tests/MANUAL_TESTING.md).
+## Installation
 
-## Match Me v0.1.0 MVP checkpoint
+Use Python 3.11 and a Node version satisfying Vite 8's engine requirement
+(Node 20.19+ or 22.12+). Run from the repository root:
 
-This functional academic MVP supports **manual skin tone selection**, **experimental undertone estimation**, and **fictional fashion catalogue recommendations** alongside camera/upload, visualization, palette download, outfit generation and optional feedback.
+```sh
+python3.11 -m venv venv
+source venv/bin/activate
+python -m pip install -r requirements.txt
+npm --prefix frontend ci
+```
 
-**At the v0.1.0 checkpoint, real ML training, final model evaluation and public deployment remained pending.** Subsequent preliminary academic experiments are documented below; validated automatic classification and public deployment remain pending. Synthetic infrastructure tests are not real skin-tone accuracy. The local Git checkpoint includes source, configuration, synthetic tests, fictional catalogue data and documentation only. Private images, research datasets/metadata, feedback, secrets, dependency directories, generated models and reports are excluded. Local backup source snapshots are retained on disk but excluded from the checkpoint. No remote publication is part of this checkpoint.
+Windows activation: `venv\Scripts\activate`. Dependency versions record the tested
+local environment; platform wheel availability may differ. MediaPipe can require
+an appropriate local graphics/OpenGL context. This is not a tested cross-platform
+container or public deployment package.
 
-Follow `tests/MANUAL_TESTING.md` before treating the MVP as manually verified. This checkpoint does not represent completed trademark/domain clearance, dataset approval or public-deployment review.
+For optional offline research, after checking dataset permissions:
 
-## STW inspection (before extraction or training)
+```sh
+python -m pip install -r requirements-academic.txt
+# Only for the optional MobileNet research/test modules:
+python -m pip install -r requirements-deep-academic.txt
+```
 
-Run `venv/bin/python -m src.inspect_dataset --dataset-dir data/stw --output-dir reports/stw_inspection` with a new output directory. The tool refuses to overwrite an existing report directory. It inventories readable files and supplied CSV partitions without extracting model features or training. Reports and dataset contents remain ignored by Git.
+No dataset or model download is needed for manual-profile application startup.
+Synthetic ML tests requiring optional research libraries need those dependencies.
+Do not bypass the documented approval gate for participant evaluation.
 
-The original local STW download is preserved in `../Docs`; `data/stw/splits` is a local symlink to the supplied splits and images are extracted under `data/stw/images`. The supplied archive is named `all_cropped_skin_only_images` internally; do not assume it supplies the full-face images required by MediaPipe. The inspector tests exact/unique-basename mappings and two observed crop filename conventions (`new_tokens_stem.jpg` and `new_tokensstem_face_1.jpg`); these are explicit candidate associations, not independently verified export provenance. Review export documentation before using them for training. Multiple crops can map to one annotation; keep them in the same person/split.
+## Run locally
 
-Source: https://github.com/vitorpmh/STW . The repository describes the release as work in progress and directs users to each original dataset licence. Local download alone is not permission for redistribution, commercial use or public deployment. Resolve source-specific permissions and annotation/export provenance before extraction. Skin tone labels are not undertone ground truth. No dataset inspection changes the existing nine-feature preprocessing contract.
+Backend, terminal one:
 
-## ML-2A segmented STW adapter
+```sh
+venv/bin/uvicorn src.api:app --host 127.0.0.1 --port 8000
+```
 
-See [STW preprocessing and blockers](config/STW_PREPROCESSING.md). Source review corrects the earlier inventory: the local directory mixes 14,205 skin-only exports with 14,278 nonsegmented full-face exports. Filename matches alone are not proof of segmentation. The new adapter excludes full-face variants and requires a provenance-reviewed lossless mask to avoid discarding very dark skin or retaining JPEG-mask artifacts. During ML-2A, no real nine-feature extraction or training was run.
+Frontend, terminal two:
 
-A provisional local manifest and report are under ignored `reports/stw_readiness/`. At the end of ML-2A, feature extraction was blocked by mask/provenance and source-permission gaps, missing validation classes and unreviewed near-duplicate candidates. The later full-face academic experiments used a separately documented eligible subset; segmented-mask requirements still apply to segmented inputs.
+```sh
+npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173
+```
 
-## Completed preliminary academic experiment
+Open `http://127.0.0.1:5173`; API docs: `http://127.0.0.1:8000/docs`.
+The frontend uses API port 8000 and the backend permits local frontend origins on
+5173. Camera access requires localhost or HTTPS. Keep the prototype local.
+Use an authorized photograph with even lighting, face forward and avoid filters.
+Choose MST manually before analysis; no automatic-model setup is required.
 
-A local, non-commercial FairFace/STW experiment now has 313 accepted real feature records (196 train / 60 validation / 57 test) and compares Logistic Regression, Random Forest, RBF SVM, XGBoost and CatBoost. Validation selected XGBoost; held-out accuracy was 36.84%, off-by-one accuracy 70.18%. This is limited-class evidence, not reliable ten-class performance: MST-1/10 had no accepted records, minority coverage is sparse and supplied FairFace record IDs do not establish real-person independence.
+## ML methodology
 
-The ignored local report is `reports/stw_training/academic_fairface_v1/academic_experiment_report.md`; the selected artifact is `models/stw_experiment/academic_fairface_v1/skin_tone_model.joblib`. Experimental prediction requires `--allow-experimental`. Nothing was installed under models/final or integrated into the application. Earlier no-training statuses describe historical phases, superseded by this explicitly scoped academic experiment. See requirements-academic.txt for the added benchmark dependencies.
+The nine-feature contract is **L, a, b, hue, chroma, ita, ba_ratio, a_std, b_std**.
+Existing feature definitions and the live application pipeline are preserved.
+ML-5 acquired 10,000 unique hash-verified FairFace source images and accepted 8,463
+feature records using the documented crop-aware research preprocessing. Continuous
+`mst_r5` pseudo-labels and teacher disagreement were retained, including flagged
+out-of-range scores. Validation-shard references incorrectly marked train in the
+metadata were excluded from this train-only acquisition.
 
-## ML-4 research outcome
+ML-6 compared XGBoost, CatBoost and Random Forest regressors, ordinal logistic
+heads and ImageNet-initialized MobileNetV3-Small. The CNN used 224 × 224 spatial
+face-hull inputs, a lightweight continuous regression head, frozen-backbone
+training and limited later-block fine-tuning, without colour-changing training
+augmentation. Exact/probable photograph groups shared partitions; 67 accepted
+historical-overlap candidates were restricted to training. No verified person IDs
+were available, so **person-independent evaluation is not established**.
 
-The original academic_fairface_v1 experiment is preserved byte-for-byte. ML-4 used only the 825 FairFace development images for preprocessing/architecture selection, with no reuse of historical test pixels. A crop-aware repeatability gate accepted 791 development images versus 256 under the original gate; original feature definitions and live application behavior remain unchanged. Ordinal classifiers, bounded regression and transparent three-group targets were evaluated separately.
+Shared partitions: **5,944 train / 1,261 validation / 1,258 held-out test**.
+Weighting/hyperparameters and architecture selection used development validation
+only. Model choice was frozen before held-out predictions. Outputs are bounded
+1..10 and rounded half-up for class metrics; raw continuous targets stay unchanged.
 
-The selected small bounded-regression research bundle is under models/stw_experiment/academic_v2/. A fresh, research-only MST-E evaluation (18 provider golden images plus 19 paired challenging images) did not establish a reliable ten-class improvement. MST-E was never used to train or tune models, as its terms prohibit ML training. Cross-source actual-person overlap is unverified and the external cohort is very small. Do not integrate v2 into production. The ignored detailed report is reports/stw_training/academic_v2/ml4_report.md.
+## Actual experimental results
 
-## ML-5 FairFace pseudo-label preparation
+These are **agreement with teacher pseudo-labels**, not independently verified
+human-labelled accuracy. The selected MobileNetV3-Small achieved **90.94%
+off-by-one agreement with teacher pseudo-labels**.
 
-The FairFace-only pseudo-label acquisition prepared 10,000 unique, SHA-verified source images and 8,463 successful nine-feature records using the ML-4 crop-aware policy. This phase did not train a research model. Continuous teacher scores and disagreement are preserved; these are pseudo-labels, not human ground truth or calibrated confidence.
+| Held-out metric | MobileNetV3-Small |
+| --- | ---: |
+| Rounded agreement | 42.53% |
+| Off-by-one agreement | 90.94% |
+| Continuous MAE | 0.644 |
+| RMSE | 0.845 |
+| Macro F1, all ten bins | 0.357 |
+| Balanced accuracy | 0.391 |
+| Checkpoint size | 4.13 MB |
+| CPU inference median / P95 | 63.48 / 65.63 ms |
+| Complete image-analysis median | 84.63 ms |
 
-The original 90,134-row metadata table includes 10,117 validation-shard references incorrectly labelled as train. Those references were excluded from this train-only acquisition. Rare score bins remain sparse; prior FairFace/STW collection overlap prevents claims of independent evaluation.
+Benchmarks used the same Apple M1 CPU workload and four-thread budget; CNN
+training used MPS. Timings are workload-specific. CatBoost was a faster numerical
+alternative (0.49 ms median, 0.68 MB) with worse teacher agreement (MAE 1.262).
+Detailed model comparisons remain in local ignored reports, with aggregate
+methodology in [the ML-6 protocol](config/PSEUDOLABEL_ML6.md).
 
-See [acquisition scope, licences and resume instructions](config/FAIRFACE_PSEUDOLABELS.md). All images, annotations, per-image manifests, features, caches and reports remain local and Git-ignored. V1/v2 experiments and the live application are preserved. No production model or commercial permission is implied.
+The older v1 FairFace/STW experiment achieved 36.84% held-out accuracy on a small,
+limited-class cohort. Historical external MST-E evaluation gave v1/v2 2 correct
+predictions out of 18 reference images (11.1%). Different targets/cohorts prevent
+like-for-like comparisons with ML-6. Historical MST-E results are not a fresh
+model-selection benchmark and were not used to tune ML-6.
 
-## ML-6 academic architecture comparison
+ML-7 froze MobileNet and an XGBoost comparator, prepared an approval-gated adult
+participant protocol and tested abrupt-process CPU checkpoint recovery on
+artificial fixtures. **No approved independent human-labelled cohort has been
+supplied; real-world accuracy is unverified.**
 
-ML-6 trained XGBoost, CatBoost and Random Forest regressors, an ordinal model,
-and an ImageNet-initialized MobileNetV3-Small challenger on the same 8,463-image
-cohort: 5,944 train / 1,261 validation / 1,258 held-out test. Exact/probable
-photograph duplicates were grouped before partitioning. All 84 historical
-filename-overlap candidates remain unresolved; the 67 with accepted features
-and their connected groups were kept in training only. Person independence is
-not verified.
+## Dataset and model acknowledgements
 
-Validation-only selection chose MobileNetV3-Small. Held-out **teacher-label
-agreement**, not human-labelled accuracy: continuous MAE 0.644, RMSE 0.845,
-rounded agreement 42.53%, macro F1 0.357, balanced accuracy 0.391 and off-by-one
-agreement 90.94%. Each evaluation partition has just one score-bin-1 and two
-score-bin-10 images, so extreme-bin performance remains inadequately supported.
-These targets/cohorts differ from v1/v2; this is not a measured improvement in
-independent human-labelled accuracy. Historical MST-E outcomes were not reused
-for tuning or presented as a fresh evaluation.
+Third-party datasets and pretrained weights belong to their respective rights
+holders. This repository does not redistribute them, include restricted examples
+or grant rights over them. Check original terms before acquisition, processing,
+redistribution or use of derived weights; private GitHub visibility does not grant
+additional dataset/model permissions.
 
-The selected checkpoint is 4.13 MB. On this Apple M1, four-thread CPU comparison,
-median/P95 batch-one inference was 63.48/65.63 ms and median complete image
-analysis was 84.63 ms. CatBoost is a faster numerical alternative (0.49 ms median,
-0.68 MB), with substantially worse teacher agreement (MAE 1.262). CNN training
-used MPS: 671.93 seconds of head/fine-tuning epochs plus 108.90 seconds of frozen
-embedding preparation. Training times are observed, not controlled throughput
-comparisons. All 25 trained candidates have local CPU benchmark records.
+- Kärkkäinen and Joo, *FairFace: Face Attribute Dataset for Balanced Race, Gender,
+  and Age*, WACV 2021: [official repository](https://github.com/joojs/fairface).
+  Its published dataset terms specify CC BY 4.0; verify the applicable source copy.
+- [STW official repository](https://github.com/vitorpmh/STW): earlier source/mapping
+  investigation and separately documented eligible academic subset. STW's original
+  source-specific terms must be considered individually.
+- LITVA-HUB, *Monk Skin Tone pseudo-labels for FairFace and FFHQ from a CLIP-L
+  ensemble teacher*: [dataset card](https://huggingface.co/datasets/LITVA2006/monk-skin-tone-pseudolabels).
+  Only the FairFace configuration was used. Published label terms are CC BY-NC-SA
+  4.0; preserve attribution/change notices and applicable share-alike conditions.
+- [FairFace source mirror](https://huggingface.co/datasets/HuggingFaceM4/FairFace),
+  configuration 1.25, train shards, pinned revision
+  `54d573cdb8b5af490ba8da9da2799628f6e5c496`.
+- Howard et al., *Searching for MobileNetV3*, ICCV 2019:
+  [paper](https://arxiv.org/abs/1905.02244) and
+  [torchvision model/weight documentation](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_small.html).
+- [Monk Skin Tone scale](https://skintone.google/), used as the MST reference scale.
+  MST is not an undertone label or scientifically verified personal styling target.
 
-See [ML-6 protocol and reproduction](config/PSEUDOLABEL_ML6.md). Detailed results
-are local under `reports/pseudolabel_training/v3/experiment_report.md`; experimental
-checkpoints are under `models/pseudolabel_experiment/v3/`. Optional deep-learning
-dependencies are recorded in `requirements-deep-academic.txt`; existing packages
-were reused without upgrades. The live frontend/backend and v1/v2 artifacts remain
-unchanged. No model is integrated or deployed. Independent human evaluation,
-extreme-tone coverage, calibration and domain validation remain pending.
+See [ML-5 provenance/usage notes](config/FAIRFACE_PSEUDOLABELS.md),
+[STW preprocessing notes](config/STW_PREPROCESSING.md) and
+[ML-7 protocol](config/ML7_EVALUATION_PROTOCOL.md). Do not infer a universal licence
+for trained weights or commercial permission from academic-use documentation.
 
-## ML-7 independent evaluation readiness
+## Privacy and responsible evaluation
 
-The selected MobileNetV3-Small checkpoint, ML-6 XGBoost regression comparator,
-preprocessing sources, dependency versions and evaluation protocol are frozen
-under ignored `models/independent_evaluation/ml7/frozen/`. No model is tuned,
-integrated or deployed by the independent evaluator.
+Camera access starts only on explicit selection. Uploads are processed in temporary
+local storage; optional visualization is returned only when requested. Palette
+exports omit photographs. No third-party image-processing service is used.
+Feedback requires consent and stores an allowlisted local record, without photo,
+landmarks, filename or extracted features. Free-text feedback may identify someone;
+it is not guaranteed anonymous. See [feedback/storage/deletion](config/FEEDBACK_EVALUATION.md).
 
-See the [prospective adult-participant protocol](config/ML7_EVALUATION_PROTOCOL.md)
-and [strict manifest schema](config/ml7_cohort.schema.json). The evaluator requires
-documented applicable institutional approval/exemption, adult consent, new-capture
-review and independent human reference ratings. It supports multiple lighting
-captures per pseudonymous participant, local participant-level results,
-rejection-aware comparisons and participant-cluster uncertainty intervals when
-sample size permits. Photographs are identifiable even with pseudonyms. All real
-images, consent/linkage information and individual results must remain local and
-excluded from Git; do not put identifying information in the manifest.
+Independent evaluation requires applicable institutional approval or documented
+exemption, informed adult consent and independently assigned human annotations.
+Use pseudonymous IDs, minimal metadata and participant-cluster uncertainty methods.
+Photographs remain identifiable despite pseudonyms. No participant data, private
+feedback, restricted inputs, secrets or model artifacts should enter Git history.
 
-**No approved independent cohort or institutional approval has been supplied.
-Human-labelled evaluation has not been run, and real-world accuracy remains
-unverified.** Historical MST-E results were not reused for model selection.
-The deliberately pending approval template cannot authorize processing.
+## Validation and demonstration
 
-Abrupt-process CPU checkpoint/resume tests now pass on artificial fixtures in
-both head and fine-tuning phases. New training checkpoints retain the best
-parameters inside the atomic last-state file to recover an interrupted separate
-best-file write. The existing v1/v2/v3 research artifacts remain untouched. These
-tests establish software recovery for epoch-boundary interruptions, not human
-accuracy, MPS bitwise determinism or power-loss durability. Local ML-7 status is
-under `reports/independent_evaluation/ml7/`.
+```sh
+venv/bin/python -m unittest discover -s tests
+npm --prefix frontend run build
+npm --prefix frontend run lint
+```
+
+Install optional research dependencies to run the full ML test suite. On the
+existing macOS environment, XGBoost may need the already installed OpenMP runtime:
+
+```sh
+export DYLD_FALLBACK_LIBRARY_PATH="$PWD/venv/lib/python3.11/site-packages/sklearn/.dylibs"
+export MPLCONFIGDIR=/private/tmp/matchme-mpl
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+```
+
+The prior finalization audit passed **84 software regressions and 44 synthetic
+browser checks**. Browser fixtures use generated pixels, mocked landmarks, a fake
+camera and temporary feedback; they do not demonstrate real-face accuracy or
+certify accessibility. See [audit/reproduction](docs/REGRESSION_AUDIT.md),
+[manual acceptance checklist](tests/MANUAL_TESTING.md),
+[academic demonstration guide](docs/ACADEMIC_DEMO.md) and [ML readiness](ML_READINESS.md).
+
+## Limitations and future work
+
+- Independent human-labelled accuracy, actual person independence and calibrated
+  confidence remain unverified. Each validation/test partition contains only one
+  teacher-bin-1 and two teacher-bin-10 images; extreme-class reliability is unsupported.
+- Teacher errors, face/label alignment, lighting, cameras, makeup and source/domain
+  shifts may affect results. Human MST annotations are subjective references.
+- Fictional product matching and outfits use provisional heuristics, not real
+  merchant stock or validated fashion suitability.
+- Complete physical-camera checks on target mobile browsers, screen-reader/zoom
+  testing and device-specific download checks remain manual.
+- Future work: institution-approved independent evaluation with broader class and
+  lighting coverage, group-aware domain studies, calibration/rejection research,
+  efficient inference/export benchmarking and improved accessibility validation.
+- Research model integration, commercial deployment, public hosting and brand
+  clearance remain outside this academic prototype. Keep manual corrections and
+  do not present experimental predictions as validated consumer advice.
