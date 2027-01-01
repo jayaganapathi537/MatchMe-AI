@@ -122,3 +122,25 @@ confusion_matrix.*
 /frontend/src/assets/react.svg
 /frontend/src/assets/vite.svg
 /frontend/public/icons.svg
+
+# Reviewed academic screenshot exports only; all other photographs stay ignored.
+!/docs/screenshots/01-home.png
+!/docs/screenshots/02-colour-analysis.png
+!/docs/screenshots/03-photograph-upload.png
+!/docs/screenshots/04-analysis-modes.png
+!/docs/screenshots/05-profile-confirmation.png
+!/docs/screenshots/06-personalized-palette.png
+!/docs/screenshots/07-alternative-shades.png
+!/docs/screenshots/08-palette-download.png
+!/docs/screenshots/09-discover-clothing.png
+!/docs/screenshots/10-clothing-filters.png
+!/docs/screenshots/11-outfit-studio.png
+!/docs/screenshots/12-outfit-suggestions.png
+!/docs/screenshots/13-my-profile.png
+!/docs/screenshots/14-feedback-system.png
+!/docs/screenshots/15-about.png
+!/docs/screenshots/palette-card-example.png
+
+# Retired portrait/editorial experiments and all preparation metadata stay local.
+/frontend/public/images/
+/frontend/public/hero-female*

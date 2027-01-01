@@ -1,0 +1,31 @@
+digraph G {
+graph [bgcolor="white", fontname="Helvetica", fontsize=19, labelloc=t, labeljust=l, pad="0.35", nodesep="0.45", ranksep="0.65", splines=polyline];
+node [shape=box, style="rounded,filled", fillcolor="white", color="black", fontcolor="black", fontname="Helvetica", fontsize=12, margin="0.18,0.12", penwidth=1.2];
+edge [color="black", fontcolor="black", fontname="Helvetica", fontsize=10, arrowsize=0.75, penwidth=1.1];
+label="Data flow: local application (level 1)";
+rankdir=TB;
+upload [label="User / browser\nphoto and explicit mode"];
+p1 [shape=ellipse,label="1. Validate input"];
+tmp [shape=note,label="Temporary local image\nremoved after processing"];
+p2 [shape=ellipse,label="2. Quality / face / spatial features\noptional frozen inference"];
+weights [shape=note,label="Private frozen weights\nread only"];
+review [label="User / browser (same actor)\nproposal review and correction"];
+p3 [shape=ellipse,label="3. Verify signed confirmation"];
+p4 [shape=ellipse,label="4. Generate confirmed palette"];
+rules [shape=note,label="Colour rules JSON"];
+p5 [shape=ellipse,label="5. Match clothing / compose outfits"];
+cat [shape=note,label="Fictional catalogue JSON"];
+result [label="User / browser (same actor)\nprofile, palette, export and styling results"];
+p6 [shape=ellipse,label="6. Validate consented feedback"];
+fb [shape=note,label="Local feedback JSONL\nratings / provenance; no image or features"];
+upload -> p1 -> tmp -> p2;
+weights -> p2;
+p2 -> review [label="proposal / token / opt-in regions"];
+review -> p3 [label="token + confirmed MST / undertone"];
+p3 -> p4;rules -> p4;
+p4 -> p5 [label="requested palette"];cat -> p5;
+p4 -> result [label="profile + colours / browser PNG"];
+p5 -> result [label="fictional matches + explanations"];
+review -> p6 [label="separate consent + ratings / profile values"];
+p6 -> fb;
+}

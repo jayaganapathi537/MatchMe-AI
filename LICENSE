@@ -1,0 +1,62 @@
+Match Me! Academic Evaluation and Non-Commercial Research License
+Version 1.0
+
+Copyright (c) 2026-2027 Jayaganapathi S, for original project contributions
+owned by the named copyright holder. All rights not expressly granted below
+are reserved.
+
+1. Scope
+This license applies only to original source code, configuration, documentation,
+diagrams and original interface artwork in this project, to the extent the
+copyright holder has authority to license them. It does not transfer ownership.
+
+2. Permitted non-commercial academic uses
+Permission is granted, without a license fee, to view, copy, run, study, modify
+and redistribute the covered material solely for non-commercial academic
+assessment, teaching, private study and non-commercial research, subject to
+these terms. Academic assessment includes examination and review of a student's
+project. These permissions do not authorize commercial product development,
+paid services, sale, sublicensing for commercial use, or use primarily intended
+for commercial advantage or monetary compensation. Commercial rights are
+reserved and require separate prior written permission from the rights holder.
+
+3. Conditions
+Copies and redistributions of covered material, including modified versions,
+must retain this license, the copyright notice and applicable third-party
+notices. Modified copies must identify material changes and must not imply
+that their results, authorship or use are endorsed by the original author or
+institution. Redistribution of covered material must remain under this license.
+Do not represent this project or a modified copy as independently validated
+human skin-tone measurement or as evidence of completed participant research.
+
+4. Third-party exclusions
+This license does not apply to or grant rights in third-party datasets,
+annotations, photographs, pretrained or trained model weights, external
+libraries, fonts, icons or other independently licensed assets, even where
+referenced by source code or visible in an interface screenshot. Such material
+remains subject to its own terms and rights holders. The project does not
+redistribute its private research datasets or model checkpoints. Consult
+THIRD_PARTY_NOTICES.md and the original providers before using excluded material.
+No project term overrides a third party's license or a recipient's rights under
+that license.
+
+5. Other rights
+No rights to trademarks, personal likenesses, private photographs, participant
+information or institutional endorsement are granted. This license grants only
+the copyright permissions expressly stated above; no patent license is granted.
+Nothing here restricts rights that cannot lawfully be restricted or uses allowed
+independently by applicable law. Any ownership or permission held by another
+contributor or institution remains unaffected.
+
+6. Disclaimer and liability
+The covered material is provided "AS IS", without warranties, including implied
+warranties of merchantability, fitness for a particular purpose, accuracy or
+non-infringement. To the extent permitted by law, the copyright holder and
+contributors are not liable for claims, damages or other liability arising from
+use of the material. Users are responsible for dataset permissions, participant
+consent, privacy, independent evaluation and any required institutional review.
+
+7. Termination
+Permissions under this license terminate if its conditions are breached.
+Continued use after a breach requires compliance and written reinstatement by
+the copyright holder. The exclusions, reserved rights and disclaimers survive.

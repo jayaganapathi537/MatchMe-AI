@@ -1,0 +1,35 @@
+digraph G {
+graph [bgcolor="white", fontname="Helvetica", fontsize=19, labelloc=t, labeljust=l, pad="0.35", nodesep="0.45", ranksep="0.65", splines=polyline];
+node [shape=box, style="rounded,filled", fillcolor="white", color="black", fontcolor="black", fontname="Helvetica", fontsize=12, margin="0.18,0.12", penwidth=1.2];
+edge [color="black", fontcolor="black", fontname="Helvetica", fontsize=10, arrowsize=0.75, penwidth=1.1];
+label="System architecture: implemented local components";
+rankdir=TB;
+user [label="Application user"];
+subgraph cluster_browser {label="Browser: React / Vite";color=black;fontname="Helvetica";
+ ui [label="Seven routes / in-memory profile state"];
+ png [label="Canvas PNG export\n1080 x 1350; no photograph"];
+ ui -> png [label="confirmed profile / palette"];
+}
+subgraph cluster_api {label="Local FastAPI application";color=black;fontname="Helvetica";
+ api [label="Validation / routes / bounded processing"];
+ analysis [label="Manual or experimental worker\nquality / face / nine-feature extraction"];
+ confirm [label="Signed proposal confirmation\nuser selection / correction"];
+ style [label="CIELAB product matching\n+ bounded outfit generation"];
+ feedback [label="Consented feedback validation"];
+ model [label="Opt-in frozen MobileNetV3-Small\nface hull / local weights / read only"];
+ rules [label="ColourEngine\nconfig/colour_rules.json"];
+ cat [shape=note,label="30 fictional garments\nsample_catalogue.json"];
+ records [shape=note,label="Local responses.jsonl\nno image / features; excluded from Git"];
+ api -> analysis [label="analysis"];
+ api -> confirm [label="profile confirmation"];
+ api -> style [label="palette / preferences"];
+ api -> feedback [label="explicit consent"];
+ analysis -> model [label="experimental only"];
+ confirm -> rules;
+ style -> cat [label="read"];
+ feedback -> records [label="append"];
+ {rank=same;analysis;confirm;style;feedback;}
+}
+user -> ui;
+ui -> api [label="loopback HTTP requests / JSON responses",dir=both];
+}

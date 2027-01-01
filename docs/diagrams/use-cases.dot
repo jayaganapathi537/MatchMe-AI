@@ -1,0 +1,26 @@
+digraph G {
+graph [bgcolor="white", fontname="Helvetica", fontsize=19, labelloc=t, labeljust=l, pad="0.35", nodesep="0.4", ranksep="0.6", splines=polyline];
+node [shape=box, style="rounded,filled", fillcolor="white", color="black", fontcolor="black", fontname="Helvetica", fontsize=12, margin="0.18,0.12", penwidth=1.2];
+edge [color="black", fontcolor="black", fontname="Helvetica", fontsize=10, arrowsize=0.75, penwidth=1.1];
+label="Use cases of the academic prototype";
+rankdir=LR;
+user [shape=plaintext,label="Application user"];
+researcher [shape=plaintext,label="Academic researcher"];
+subgraph cluster_app {label="Match Me! local styling application";color=black;fontname="Helvetica";
+node [shape=ellipse];
+photo [label="Upload photograph / use camera"];
+profile [label="Choose manual or opt-in AI mode"];
+review [label="Review / correct profile\nand optional skin regions"];
+palette [label="View palette / copy HEX / export PNG"];
+clothes [label="Filter fictional clothing matches"];
+outfits [label="Generate explainable outfit ideas"];
+feedback [label="Give optional consented feedback"];
+}
+subgraph cluster_research {label="Separate offline research tools";color=black;fontname="Helvetica";
+node [shape=ellipse];
+reproduce [label="Reproduce historical preparation / benchmarks\nonly with eligible authorized local data"];
+evaluation [label="Prepare approved human-reference evaluation\nprotocol and tools; no cohort supplied"];
+}
+user -> photo [arrowhead=none];user -> profile [arrowhead=none];user -> review [arrowhead=none];user -> palette [arrowhead=none];user -> clothes [arrowhead=none];user -> outfits [arrowhead=none];user -> feedback [arrowhead=none];
+researcher -> reproduce [arrowhead=none];researcher -> evaluation [arrowhead=none];
+}

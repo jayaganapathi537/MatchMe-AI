@@ -1,0 +1,29 @@
+{
+  "viewport": {
+    "width": 1600,
+    "height": 1000,
+    "deviceScaleFactor": 1
+  },
+  "screenshots": [
+    "01-home.png",
+    "02-colour-analysis.png",
+    "03-photograph-upload.png",
+    "04-analysis-modes.png",
+    "05-profile-confirmation.png",
+    "06-personalized-palette.png",
+    "07-alternative-shades.png",
+    "08-palette-download.png",
+    "09-discover-clothing.png",
+    "10-clothing-filters.png",
+    "11-outfit-studio.png",
+    "12-outfit-suggestions.png",
+    "13-my-profile.png",
+    "14-feedback-system.png",
+    "15-about.png"
+  ],
+  "palette_export": "palette-card-example.png",
+  "fixture": "Deterministic artificial RGB image, injected synthetic face landmarks, genuine frozen MobileNetV3-Small. The confirmed MST-6 warm profile is a deliberate demonstration correction, not a human prediction.",
+  "stock_images": "Existing credited Pexels imagery is illustrative and never analysed.",
+  "privacy": "No participant image, identifier, comment or feedback receipt. No feedback submitted.",
+  "scientific_accuracy_claim": false
+}

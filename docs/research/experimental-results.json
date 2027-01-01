@@ -1,0 +1,143 @@
+{
+  "scope": "Historical ML-5/ML-6 teacher pseudo-label agreement; no independent human-labelled evaluation. Aggregate-only export; no private data or per-image predictions.",
+  "verified_images": 10000,
+  "successful_features": 8463,
+  "acceptance_rate": 0.8463,
+  "partitions": {
+    "test": {
+      "images": 1258,
+      "groups": 1257,
+      "teacher_bins": {
+        "3": 165,
+        "4": 158,
+        "2": 170,
+        "7": 148,
+        "8": 153,
+        "1": 1,
+        "6": 150,
+        "10": 2,
+        "5": 154,
+        "9": 157
+      }
+    },
+    "train": {
+      "images": 5944,
+      "groups": 5939,
+      "teacher_bins": {
+        "3": 773,
+        "6": 716,
+        "7": 706,
+        "8": 720,
+        "9": 735,
+        "10": 17,
+        "1": 2,
+        "2": 799,
+        "5": 732,
+        "4": 744
+      }
+    },
+    "val": {
+      "images": 1261,
+      "groups": 1261,
+      "teacher_bins": {
+        "2": 170,
+        "5": 155,
+        "8": 153,
+        "4": 158,
+        "1": 1,
+        "6": 151,
+        "9": 157,
+        "10": 2,
+        "3": 165,
+        "7": 149
+      }
+    }
+  },
+  "seed": 61042,
+  "person_independence_verified": false,
+  "independent_human_evaluation_available": false,
+  "selected_model": "mobilenet_small",
+  "selection_uses_test": false,
+  "models": [
+    {
+      "model": "xgboost_1_unweighted",
+      "family": "xgboost",
+      "validation_mae": 1.2615642875645674,
+      "test_samples": 1258,
+      "continuous_mae": 1.2694047839160185,
+      "rmse": 1.6025537553834972,
+      "rounded_agreement": 0.21701112877583467,
+      "macro_f1_all_10": 0.16559824338461404,
+      "balanced_accuracy_supported": 0.1758447543279439,
+      "off_by_one_agreement": 0.643879173290938,
+      "model_bytes": 1203321,
+      "cpu_inference_median_ms": 0.4486249999899883,
+      "cpu_inference_p95_ms": 0.5479458013724066,
+      "end_to_end_median_ms": 17.710228999931132
+    },
+    {
+      "model": "catboost_1_unweighted",
+      "family": "catboost",
+      "validation_mae": 1.252539890826339,
+      "test_samples": 1258,
+      "continuous_mae": 1.262018877346598,
+      "rmse": 1.5815421041967073,
+      "rounded_agreement": 0.21462639109697934,
+      "macro_f1_all_10": 0.16195604022560067,
+      "balanced_accuracy_supported": 0.17393488967895065,
+      "off_by_one_agreement": 0.636724960254372,
+      "model_bytes": 677845,
+      "cpu_inference_median_ms": 0.48837499980436405,
+      "cpu_inference_p95_ms": 0.5802520999168336,
+      "end_to_end_median_ms": 14.521000000058848
+    },
+    {
+      "model": "random_forest_0_disagreement",
+      "family": "random_forest",
+      "validation_mae": 1.2614165877595835,
+      "test_samples": 1258,
+      "continuous_mae": 1.2821851139548643,
+      "rmse": 1.6000963351190847,
+      "rounded_agreement": 0.20031796502384738,
+      "macro_f1_all_10": 0.14092643421609446,
+      "balanced_accuracy_supported": 0.16304550983378213,
+      "off_by_one_agreement": 0.6391096979332274,
+      "model_bytes": 8291545,
+      "cpu_inference_median_ms": 26.168166500610823,
+      "cpu_inference_p95_ms": 27.28826940046929,
+      "end_to_end_median_ms": 41.395458000806684
+    },
+    {
+      "model": "ordinal_1_combined",
+      "family": "ordinal",
+      "validation_mae": 1.3006351631014612,
+      "test_samples": 1258,
+      "continuous_mae": 1.318734635048548,
+      "rmse": 1.6347815407482778,
+      "rounded_agreement": 0.19395866454689983,
+      "macro_f1_all_10": 0.14894862929502534,
+      "balanced_accuracy_supported": 0.1570372493439683,
+      "off_by_one_agreement": 0.6279809220985691,
+      "model_bytes": 9403,
+      "cpu_inference_median_ms": 2.417292000245652,
+      "cpu_inference_p95_ms": 2.5189672996930312,
+      "end_to_end_median_ms": 16.71383349912503
+    },
+    {
+      "model": "mobilenet_small",
+      "family": "mobilenet_small",
+      "validation_mae": 0.6364235016772144,
+      "test_samples": 1258,
+      "continuous_mae": 0.6439968013043245,
+      "rmse": 0.8451938647755437,
+      "rounded_agreement": 0.42527821939586646,
+      "macro_f1_all_10": 0.357105286535693,
+      "balanced_accuracy_supported": 0.39113040016276424,
+      "off_by_one_agreement": 0.9093799682034976,
+      "model_bytes": 4128987,
+      "cpu_inference_median_ms": 63.48422900009609,
+      "cpu_inference_p95_ms": 65.62767884997811,
+      "end_to_end_median_ms": 84.63227050015121
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+digraph G {
+graph [bgcolor="white", fontname="Helvetica", fontsize=19, labelloc=t, labeljust=l, pad="0.35", nodesep="0.4", ranksep="0.6", splines=polyline];
+node [shape=box, style="rounded,filled", fillcolor="white", color="black", fontcolor="black", fontname="Helvetica", fontsize=12, margin="0.18,0.12", penwidth=1.2];
+edge [color="black", fontcolor="black", fontname="Helvetica", fontsize=10, arrowsize=0.75, penwidth=1.1];
+label="Implemented local inference and profile confirmation";
+rankdir=TB;
+request [label="POST /api/analyze\nvalidate bytes, format, size, mode"];
+mode [shape=diamond,label="analysis_mode"];
+manual [label="Manual worker\nuser supplies MST; no classifier"];
+ai [label="Experimental worker\nverify pinned weights + frozen preprocessing"];
+prep [label="Quality / single-face / spatial features\nManual: original strict pipeline\nAI: crop_stable_v2 repeatability"];
+hull [label="Experimental only: same source landmarks\nface hull -> square 224 x 224 RGB\nImageNet normalization"];
+forward [label="MobileNetV3-Small frozen CPU forward pass\ncontinuous score -> bound + half-up MST\nno confidence probability"];
+proposal [label="Profile proposal + signed short-lived token\noptional overlay uses same image / landmarks"];
+confirm [label="User confirmation / correction\nPOST /api/profile/confirm"];
+result [label="Verify token; preserve field provenance\nColourEngine -> confirmed palette"];
+request -> mode;mode -> manual [label="manual (UI default)"];mode -> ai [label="explicit opt-in"];
+manual -> prep;ai -> prep;prep -> hull [label="experimental"];hull -> forward -> proposal;
+prep -> proposal [label="manual MST + experimental undertone"];
+proposal -> confirm -> result;
+}

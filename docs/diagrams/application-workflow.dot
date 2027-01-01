@@ -1,0 +1,24 @@
+digraph G {
+graph [bgcolor="white", fontname="Helvetica", fontsize=19, labelloc=t, labeljust=l, pad="0.35", nodesep="0.4", ranksep="0.6", splines=polyline];
+node [shape=box, style="rounded,filled", fillcolor="white", color="black", fontcolor="black", fontname="Helvetica", fontsize=12, margin="0.18,0.12", penwidth=1.2];
+edge [color="black", fontcolor="black", fontname="Helvetica", fontsize=10, arrowsize=0.75, penwidth=1.1];
+label="Application workflow";
+rankdir=TB;
+start [shape=oval,label="Open Colour Analysis"];
+photo [label="Upload photo or activate camera\nCapture / Retake / Cancel"];
+mode [shape=diamond,label="Choose mode"];
+manual [label="Manual MST selection\n(default; no checkpoint required)"];
+ai [label="Explicit experimental opt-in\nrequires valid local frozen checkpoint"];
+checks [shape=diamond,label="Image / face / quality /\nskin sampling accepted?"];
+retry [label="Actionable error\nnew image or manual fallback"];
+proposal [label="Proposed profile + optional skin regions\nAI mode includes genuine model estimate"];
+review [label="Confirm or correct MST and undertone\nNot sure undertone supported"];
+confirmed [label="Verify signed proposal\ncompute rule-based palette"];
+results [label="Palette + alternatives + PNG\nDiscover Clothing + Outfit Studio"];
+feedback [label="Optional consented feedback\nno photograph in record"];
+end [shape=oval,label="Refresh clears in-memory profile\nExit camera stops all tracks"];
+start -> photo -> mode;mode -> manual;mode -> ai;
+manual -> checks;ai -> checks;checks -> retry [label="No"];retry -> photo;
+checks -> proposal [label="Yes"];proposal -> review -> confirmed -> results;
+results -> feedback [label="optional"];results -> end;feedback -> end;
+}

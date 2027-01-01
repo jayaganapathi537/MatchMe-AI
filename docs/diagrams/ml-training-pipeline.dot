@@ -1,0 +1,23 @@
+digraph G {
+graph [bgcolor="white", fontname="Helvetica", fontsize=19, labelloc=t, labeljust=l, pad="0.35", nodesep="0.4", ranksep="0.6", splines=polyline];
+node [shape=box, style="rounded,filled", fillcolor="white", color="black", fontcolor="black", fontname="Helvetica", fontsize=12, margin="0.18,0.12", penwidth=1.2];
+edge [color="black", fontcolor="black", fontname="Helvetica", fontsize=10, arrowsize=0.75, penwidth=1.1];
+label="Historical ML-5 / ML-6 research pipeline";
+rankdir=TB;
+meta [label="Pinned FairFace pseudo-label metadata\nmst_r5 target; disagreement retained"];
+verify [label="Pinned source-row retrieval + SHA-256 verification\n10,000 unique acquired images"];
+features [label="crop_stable_v2 + MediaPipe spatial sampling\n8,463 successful nine-feature records"];
+groups [label="Conservative duplicate screening\nphotograph groups; historical overlaps train-only"];
+split [label="Seed 61042: 5,944 train / 1,261 val / 1,258 test\nperson independence NOT established"];
+featuremodels [label="Train: XGBoost, CatBoost, Random Forest\n+ nine-head ordinal logistic model"];
+cnn [label="Train: ImageNet-initialized MobileNetV3-Small\n224 x 224 face hull; head then limited fine-tuning"];
+val [label="Development validation only\npredeclared MAE-based selection objective"];
+freeze [label="Freeze chosen model + preprocessing\nMobileNetV3-Small selected"];
+test [label="Evaluate sealed teacher holdout once\nagreement metrics; NOT human-labelled accuracy"];
+future [label="ML-7: approved independent human evaluation pending\nno new training in submission preparation"];
+meta -> verify -> features -> groups -> split;
+split -> featuremodels [label="train only"];split -> cnn [label="train only"];
+featuremodels -> val;cnn -> val;split -> val [label="validation only"];
+val -> freeze -> test;split -> test [label="test only, after selection"];
+test -> future;
+}
