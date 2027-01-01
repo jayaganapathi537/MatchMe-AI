@@ -35,12 +35,12 @@ def analyze_records(records):
     groups = {}
     for row in rows:
         tone, undertone, source = row.get('skin_tone'), row.get('undertone'), row.get('tone_source')
-        if tone in [f'MST-{i}' for i in range(1, 11)] and undertone in ('warm', 'cool', 'neutral', 'unknown') and source in ('manual', 'experimental', 'model-predicted'):
+        if tone in [f'MST-{i}' for i in range(1, 11)] and undertone in ('warm', 'cool', 'neutral', 'unknown') and source in ('manual', 'experimental', 'model-predicted', 'user-corrected'):
             groups.setdefault(f'{source}/{tone}/{undertone}', []).append(row)
     return {'total_records': len(records), 'total_responses': len(rows),
             'limitations': 'Self-reported agreement is not verified ground truth or model accuracy. Manual profiles are excluded from automatic agreement. Small samples are descriptive only; group counts are reported. Local use only.',
             'overall': summarize(rows),
-            'by_tone_source': {source: summarize([r for r in rows if r.get('tone_source') == source]) for source in ('manual', 'experimental', 'model-predicted')},
+            'by_tone_source': {source: summarize([r for r in rows if r.get('tone_source') == source]) for source in ('manual', 'experimental', 'model-predicted', 'user-corrected')},
             'palette_usefulness_by_profile': {key: rating_summary(group, 'palette_rating') for key, group in sorted(groups.items())}}
 
 

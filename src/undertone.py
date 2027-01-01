@@ -9,7 +9,7 @@ from src.batch_features import process_image
 
 def estimate_undertone(features, manual=None):
 
-    if manual in ["warm", "cool", "neutral"]:
+    if manual in ["warm", "cool", "neutral", "unknown"]:
 
         return {
             "undertone": manual,

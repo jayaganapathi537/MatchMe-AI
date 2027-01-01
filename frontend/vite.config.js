@@ -4,10 +4,7 @@ import { BRAND } from './src/brand.js'
 
 // https://vite.dev/config/
 export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
-  },
+  devtools: false,
   plugins: [react(), {
     name: 'consumer-brand-metadata',
     transformIndexHtml(html) {

@@ -12,7 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, model_validator
 FEEDBACK_DIR = Path(__file__).resolve().parent.parent / 'feedback'
 Rating = Annotated[int, Field(strict=True, ge=1, le=5)]
 Tone = Annotated[str, Field(pattern=r'^MST-(10|[1-9])$')]
-Source = Literal['manual', 'experimental', 'model-predicted']
+Source = Literal['manual', 'experimental', 'model-predicted', 'user-corrected']
 
 
 class FeedbackRequest(BaseModel):

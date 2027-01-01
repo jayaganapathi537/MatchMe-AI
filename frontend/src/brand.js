@@ -6,5 +6,10 @@ export const BRAND = Object.freeze({
   technicalProject: 'Skin AI',
   description: 'Match Me! — personalized colour palettes, demonstration fashion matches and outfit ideas. Your colours. Your style. Your match.',
   downloadPrefix: 'MatchMe',
-  colours: Object.freeze({ primary: '#394C3A', background: '#F5F2EC', text: '#242720', secondary: '#D7BD96' }),
+  colours: Object.freeze({
+    primary: '#243D32',
+    background: '#F6F4EE',
+    text: '#262622',
+    secondary: '#B3946B'
+  })
 });

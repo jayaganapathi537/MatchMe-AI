@@ -1,5 +1,8 @@
 import io
 import tempfile
+from threading import BoundedSemaphore
+from src.experimental_inference import get_service, get_manual_service
+from src.profile_confirmation import ConfirmProfile, issue_proposal, confirm_profile
 
 from pathlib import Path
 
@@ -38,6 +41,7 @@ MODEL_PATH = (
 MAX_FILE_SIZE = 10 * 1024 * 1024
 
 MAX_PIXELS = 20_000_000
+ANALYSIS_CAPACITY = BoundedSemaphore(2)
 
 ALLOWED_FORMATS = {
     "JPEG": ".jpg",
@@ -81,7 +85,8 @@ def health():
     return {
         "status": "healthy",
         "model_file_available": MODEL_PATH.is_file(),
-        "manual_mode_available": True
+        "manual_mode_available": True,
+        "experimental_model": get_service().status()
     }
 
 
@@ -90,9 +95,20 @@ def analyze(
     image: UploadFile = File(...),
     mst: int | None = Form(None),
     undertone: str | None = Form(None),
-    visualize: bool = Form(False)
+    visualize: bool = Form(False),
+    analysis_mode: str = Form("legacy")
 ):
 
+    if analysis_mode not in ('legacy','manual','experimental'):
+        raise HTTPException(status_code=400, detail='Unknown analysis mode.')
+    if analysis_mode == 'manual' and mst is None:
+        raise HTTPException(status_code=400, detail='Select an MST level for manual analysis.')
+    if analysis_mode == 'experimental' and mst is not None:
+        raise HTTPException(status_code=400, detail='Experimental analysis proposes MST; use profile confirmation to correct it.')
+    if analysis_mode == 'experimental':
+        status=get_service().status()
+        if not status['available']:
+            raise HTTPException(status_code=503, detail=status['reason'])
     if mst is not None and not 1 <= mst <= 10:
 
         raise HTTPException(
@@ -101,7 +117,7 @@ def analyze(
         )
 
     if undertone not in [
-        None, "warm", "cool", "neutral"
+        None, "warm", "cool", "neutral", "unknown"
     ]:
 
         raise HTTPException(
@@ -109,7 +125,7 @@ def analyze(
             detail="Invalid undertone."
         )
 
-    if mst is None and not MODEL_PATH.is_file():
+    if analysis_mode != "experimental" and mst is None and not MODEL_PATH.is_file():
 
         raise HTTPException(
             status_code=503,
@@ -156,32 +172,38 @@ def analyze(
             detail="Invalid, oversized or unsupported image."
         )
 
-    # Process photo in a temporary directory
-    with tempfile.TemporaryDirectory() as directory:
-
-        path = (
-            Path(directory)
-            / ("upload" + ALLOWED_FORMATS[image_format])
-        )
-
-        path.write_bytes(raw)
-
-        result = analyze_image(
-            image_path=path,
-            model_path=MODEL_PATH if mst is None else None,
-            manual_mst=mst,
-            manual_undertone=undertone,
-            visualize=visualize
-        )
+    if not ANALYSIS_CAPACITY.acquire(blocking=False):
+        raise HTTPException(status_code=429,detail='Analysis capacity reached. Please retry shortly.')
+    try:
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/('upload'+ALLOWED_FORMATS[image_format])
+            path.write_bytes(raw)
+            if analysis_mode=='experimental':
+                result=get_service().analyze(path,visualize)
+            elif analysis_mode=='manual':
+                result=get_manual_service().analyze(path,visualize,mst,undertone)
+            else:
+                # Backward-compatible original contract for existing clients.
+                result=analyze_image(image_path=path,model_path=MODEL_PATH if mst is None else None,
+                    manual_mst=mst,manual_undertone=undertone,visualize=visualize)
+    finally:
+        ANALYSIS_CAPACITY.release()
 
     if not result["success"]:
 
         raise HTTPException(
-            status_code=422,
+            status_code={"busy":429,"timeout":504,"model_unavailable":503,"inference_failure":503}.get(result.get("error_code"),422),
             detail=result["error"]
         )
 
+    result["proposal_token"]=issue_proposal(result)
     return result
+
+
+@app.post("/api/profile/confirm")
+def confirm(request: ConfirmProfile):
+    try: return confirm_profile(request)
+    except ValueError as error: raise HTTPException(status_code=422,detail=str(error))
 
 # Catalogue matching is independent of image analysis and model availability.
 

@@ -117,3 +117,8 @@ confusion_matrix.*
 *.dng
 *.raw
 *.zst
+
+# Unused starter assets: keep local copies outside the application checkpoint
+/frontend/src/assets/react.svg
+/frontend/src/assets/vite.svg
+/frontend/public/icons.svg

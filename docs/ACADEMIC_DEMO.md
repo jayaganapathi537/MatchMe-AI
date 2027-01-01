@@ -17,19 +17,20 @@ Open the localhost URL printed by Vite. Use your own authorized photograph or
 a consenting adult's authorized demonstration photograph. Do not open private
 research images, participant manifests or feedback during a public screen share.
 Physical camera permission requires a supported browser on localhost or HTTPS.
-The research weights must stay outside `models/final`; automatic skin-tone
-classification is not enabled in this checkpoint.
+The research weights stay outside `models/final`. Manual mode works without them.
+For the explicitly opt-in local AI demonstration, use `MATCHME_EXPERIMENTAL_AI=1`
+when starting the backend, with the genuine existing frozen ML-7 copy. See
+[verified integration and setup](ML_INTEGRATION.md). The UI still defaults to manual.
 
 ## Functional styling application
 
-1. Explain that the user supplies their MST reference selection. Upload an
-   authorized photo, or explicitly choose Take Selfie, Capture and Retake/Cancel.
-   The image pipeline still checks image quality and facial sampling regions;
-   choosing MST manually does not bypass these checks.
-2. Select MST and a manual undertone. Generate the profile and distinguish manual
-   values from predictions. Optionally repeat with experimental undertone
-   estimation; lighting/camera/makeup can affect this heuristic, and the user can
-   correct it. Do not call a manual selection a successful ML prediction.
+1. Open Colour Analysis, upload an authorized photo or explicitly choose Take
+   Selfie. Demonstrate Capture/Retake/Cancel and camera cleanup. Continue to mode
+   selection; both modes retain actual image quality/single-face checks.
+2. Choose manual MST, or explicitly choose available experimental AI assistance.
+   Run real analysis and review the proposal. Demonstrate correction and Not sure
+   undertone, then Confirm & reveal. Explain user-selected, experimental-model,
+   heuristic and user-corrected provenance; manual selection is not ML success.
 3. Show the recommended/alternative colours and HEX codes. Enable skin-region
    visualization only when desired. Download the branded 1080x1350 PNG and point
    out that it contains the palette/profile, never the photograph.
@@ -39,7 +40,7 @@ classification is not enabled in this checkpoint.
 5. Generate Outfit Ideas; explain occasion, style, sizes and total budget. Show
    explanations and the heuristic-score notice. These rules are not scientifically
    validated fashion suitability measurements.
-6. Explain optional feedback. Consent starts unchecked; viewing/editing the form
+6. In My Profile, explain optional feedback. Consent starts unchecked; viewing/editing the form
    submits nothing. Submit only demonstration answers you authorize storing, retain
    the receipt for local deletion, and never enter identifying comments. Feedback
    does not include the photograph and is not guaranteed anonymous.
@@ -84,7 +85,7 @@ models/data or deploy the prototype as part of this demonstration.
 
 ## Close
 
-Summarize the distinction: a functional local manual-profile styling prototype,
-plus separate experimental ML whose real-world human-labelled accuracy remains
-unverified. Keep public deployment and model integration pending independent
-evaluation. Shut down the camera and local servers when finished.
+Summarize the distinction: a functional local styling prototype with manual
+selection and optional correctable academic AI. Independent human-labelled
+accuracy remains unverified. Keep public deployment pending appropriate validation
+and review; opt-in local integration is not validated consumer advice. Shut down the camera and local servers when finished.

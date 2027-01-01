@@ -7,10 +7,12 @@ clothing palettes and fictional outfit recommendations. **Skin AI** remains the
 underlying academic technical project. The product name is provisional, pending
 trademark and domain clearance.
 
-The functional application uses **manual MST skin-profile selection** and either
-manual undertone or an experimental image-based undertone suggestion. Offline ML
-research is separate: **no research model is enabled for personal styling**.
-Independent human-labelled skin-tone accuracy remains unverified.
+The application preserves **manual MST skin-profile selection** and experimental
+image-based undertone suggestions. An explicitly configured local academic mode
+now connects the genuine frozen **MobileNetV3-Small regressor**; users choose AI
+assistance and confirm or correct every proposal before creating their palette.
+Manual mode is the default and works without research weights.
+**Independent human-labelled accuracy remains unverified.**
 
 ## Problem statement
 
@@ -31,7 +33,10 @@ skin-tone estimation under changing lighting and camera conditions.
 ## Features
 
 - JPG/PNG/WEBP upload and explicitly activated selfie capture with stream cleanup.
-- Manual MST-1..10 selector; manual or experimental undertone suggestions.
+- Manual MST-1..10 selection or opt-in experimental AI assistance, followed by
+  user confirmation/correction; warm/cool/neutral/Not sure undertone controls.
+- Seven routes: Home, Colour Analysis, My Palette, Discover, Outfit Studio,
+  My Profile and About; session-only shared state and responsive navigation.
 - Optional skin-region visualization, enabled only by user choice.
 - Recommended/alternative colours, HEX copying and branded 1080 × 1350 PNG export
   without the photograph.
@@ -50,7 +55,9 @@ flowchart TD
     A[React / Vite: upload or explicit camera] --> B[Local FastAPI analysis]
     B --> C[OpenCV quality checks and MediaPipe landmarks]
     C --> D[Spatial skin patches and nine numerical features]
-    D --> E[Manual MST plus manual or experimental undertone]
+    C --> M[Optional frozen MobileNet face-hull inference]
+    M --> E[User-confirmed or corrected MST and undertone]
+    D --> E
     E --> F[Rule-based colour palette]
     F --> G[PNG card without photograph]
     F --> H[CIELAB fictional product matching and outfit heuristics]
@@ -59,9 +66,10 @@ flowchart TD
     K --> L[Future approved human-reference evaluation]
 ```
 
-The live API does not import the research-training/evaluation workflows. Automatic
-classification is unavailable without a separately approved live artifact under
-`models/final`; research checkpoints must not be copied there.
+The local inference service reuses frozen preprocessing and reconstructs the
+selected model without fitting or downloading weights. It validates the existing
+ML-7 frozen copy in place; nothing is copied into `models/final`.
+See [integration, API changes and measured timing](docs/ML_INTEGRATION.md).
 
 ## Technology stack
 
@@ -137,7 +145,21 @@ Open `http://127.0.0.1:5173`; API docs: `http://127.0.0.1:8000/docs`.
 The frontend uses API port 8000 and the backend permits local frontend origins on
 5173. Camera access requires localhost or HTTPS. Keep the prototype local.
 Use an authorized photograph with even lighting, face forward and avoid filters.
-Choose MST manually before analysis; no automatic-model setup is required.
+Choose manual mode and MST before analysis; no model setup is required. Review
+the proposed profile, choose an undertone (including Not sure), then confirm.
+
+For optional, explicitly enabled local academic AI, stop the backend first and run:
+
+```sh
+MATCHME_EXPERIMENTAL_AI=1 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 \
+  venv/bin/uvicorn src.api:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+This requires the existing genuine local frozen artifact and optional PyTorch
+dependencies. No weights ship in Git. The UI starts in manual mode; choose
+Experimental AI assistance only if available, then confirm or correct the output.
+Missing/invalid artifacts show an actionable status without fabricated results.
+See [configuration and limitations](docs/ML_INTEGRATION.md).
 
 ## ML methodology
 
@@ -261,8 +283,10 @@ export MPLCONFIGDIR=/private/tmp/matchme-mpl
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 ```
 
-The prior finalization audit passed **84 software regressions and 44 synthetic
-browser checks**. Browser fixtures use generated pixels, mocked landmarks, a fake
+Before this integration, **84 software regressions** passed. The integration
+regression run passes **91 software tests** and **92 browser checks**. Browser validation and screenshots
+are described in [UI refinement](docs/UI_REFINEMENT.md). The prior finalization
+audit passed 44 synthetic browser checks. Browser fixtures use generated pixels, mocked landmarks, a fake
 camera and temporary feedback; they do not demonstrate real-face accuracy or
 certify accessibility. See [audit/reproduction](docs/REGRESSION_AUDIT.md),
 [manual acceptance checklist](tests/MANUAL_TESTING.md),
@@ -282,6 +306,10 @@ certify accessibility. See [audit/reproduction](docs/REGRESSION_AUDIT.md),
 - Future work: institution-approved independent evaluation with broader class and
   lighting coverage, group-aware domain studies, calibration/rejection research,
   efficient inference/export benchmarking and improved accessibility validation.
-- Research model integration, commercial deployment, public hosting and brand
-  clearance remain outside this academic prototype. Keep manual corrections and
-  do not present experimental predictions as validated consumer advice.
+- Experimental integration is local and explicitly opt-in. Commercial deployment,
+  public hosting and brand clearance remain outside this phase. Keep manual
+  corrections and do not present predictions as validated consumer advice.
+
+Current UI and API details: [UI refinement](docs/UI_REFINEMENT.md),
+[experimental model integration](docs/ML_INTEGRATION.md). No model retraining,
+participant data access, public deployment, commit or push was performed for this change.

@@ -1,4 +1,5 @@
-# Optional ML-6 research environment; not an application deployment dependency.
+# Optional local academic AI inference / ML-6 research environment.
+# Manual-profile application use does not require these packages.
 # Versions record the existing local environment; no package upgrades were run.
 -r requirements-academic.txt
 torch==2.14.1
